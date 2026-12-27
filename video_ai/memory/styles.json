@@ -1,0 +1,16 @@
+{
+ "cong-nghe": {
+  "mo_ta": "Nền xanh đen, chữ monospace, xanh ngọc chuyển xanh chanh (theo ảnh mẫu 'Đội Agent AI')",
+  "font_file": "JetBrainsMono-ExtraBold.ttf", "font_name": "JetBrains Mono ExtraBold",
+  "title_size": 92, "sub_size": 50, "caption_size": 62, "caption_upper": false,
+  "title_color": "#FFFFFF", "accent_from": "#35D6E0", "accent_to": "#8CF04A", "sub_color": "#A6F02C",
+  "keyword_color": "#A6F02C", "caption_color": "#FFFFFF", "panel": "#0B1230", "panel_alpha": 0.72
+ },
+ "gon-sang": {
+  "mo_ta": "Chữ đậm hiện đại, trắng và vàng ấm, hợp phân tích bất động sản",
+  "font_file": "BeVietnamPro-ExtraBold.ttf", "font_name": "Be Vietnam Pro ExtraBold",
+  "title_size": 92, "sub_size": 48, "caption_size": 66, "caption_upper": false,
+  "title_color": "#FFFFFF", "accent_from": "#FFD36A", "accent_to": "#F5A623", "sub_color": "#FFE7B0",
+  "keyword_color": "#FFC94D", "caption_color": "#FFFFFF", "panel": "#101418", "panel_alpha": 0.62
+ }
+}

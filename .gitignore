@@ -1,0 +1,5 @@
+# Repo công khai: footage, dự án và bộ nhớ riêng KHÔNG được vào git
+/video_ai/projects/
+/video_ai/memory/rieng/
+/video_ai/.venv/
+__pycache__/
