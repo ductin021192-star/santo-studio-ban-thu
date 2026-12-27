@@ -1,8 +1,8 @@
 {
- "phien_ban": "1.9.5",
- "tep": "ban_1.9.5.xz",
- "sha256": "6a4f4949a68d6a8cea0be093bb0f68aed1e24e88b59a6c16b781e5a3791f0551",
- "kich_thuoc": 568168,
+ "phien_ban": "1.9.6",
+ "tep": "ban_1.9.6.xz",
+ "sha256": "d78db2f0c3bd765aba7d1c66e11707fe14736620a6df45bb31d58e9437a5d97c",
+ "kich_thuoc": 568880,
  "nen": "864d9e222b16314b",
- "ghi_chu": "Chrome của BOT chạy ẩn hẳn: không hiện trên màn hình, không nằm trên thanh taskbar. Bật ở Hệ thống, Trình duyệt\nCần bạn đăng nhập thì cửa sổ tự hiện ra"
+ "ghi_chu": "Rà lại toàn bộ giao diện: ô tích không còn bị cắt, ô ngày và bảng rõ hơn, trang BOT và cài đặt cuộn được ở màn hình nhỏ\nBài cần kiểm tra: hiện tên bài, tên nick, tên nhóm và nút Mở nhóm để xem ngay\nThông báo viết bằng lời dễ hiểu, bỏ các dòng kỹ thuật"
 }
