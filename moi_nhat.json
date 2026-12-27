@@ -1,8 +1,8 @@
 {
- "phien_ban": "1.9.4",
- "tep": "ban_1.9.4.xz",
- "sha256": "089779807a6e579f4ba21499f9c6ad6d23c23140ea925573ecaf6d671580f5b9",
- "kich_thuoc": 565284,
+ "phien_ban": "1.9.5",
+ "tep": "ban_1.9.5.xz",
+ "sha256": "6a4f4949a68d6a8cea0be093bb0f68aed1e24e88b59a6c16b781e5a3791f0551",
+ "kich_thuoc": 568168,
  "nen": "864d9e222b16314b",
- "ghi_chu": "Đăng xong biết ngay kết quả: BOT nhận ra bài vừa lên trên trang Facebook, chưa rõ thì tự kiểm liền, không còn báo Cần kiểm tra oan\nBáo cáo có mục Nhóm đã tham gia: số nhóm từng nick, chờ duyệt, mới vào, chất lượng, thành viên, bài đã đăng\nLấy nhóm đọc hết danh sách, nick nhiều nhóm không còn bị đếm thiếu\nLưu ý trước khi đăng có ô Đừng nhắc lại, tích sẵn\nTiến độ đăng: thêm nút Mở nơi đăng, BOT kiểm tra lại"
+ "ghi_chu": "Chrome của BOT chạy ẩn hẳn: không hiện trên màn hình, không nằm trên thanh taskbar. Bật ở Hệ thống, Trình duyệt\nCần bạn đăng nhập thì cửa sổ tự hiện ra"
 }
