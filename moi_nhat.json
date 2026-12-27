@@ -1,8 +1,8 @@
 {
- "phien_ban": "1.9.3",
- "tep": "ban_1.9.3.xz",
- "sha256": "adc875bd595ec772e65d6d4fae15a458d3aba7d5a1a9abc815a130a643be3399",
- "kich_thuoc": 558236,
+ "phien_ban": "1.9.4",
+ "tep": "ban_1.9.4.xz",
+ "sha256": "089779807a6e579f4ba21499f9c6ad6d23c23140ea925573ecaf6d671580f5b9",
+ "kich_thuoc": 565284,
  "nen": "864d9e222b16314b",
- "ghi_chu": "Viết tự do: tự gõ nội dung, không cần thông tin căn, đăng chỉ có chữ cũng được\nChọn nhóm: lọc theo từ khoá, tìm trên Facebook, số thứ tự, chọn từ nhóm đến nhóm, 10 nhóm đông nhất, nhãn Chất lượng\nTrang Hôm nay có khung Đang chạy: tạm dừng, tiếp tục, sửa, dừng, xoá\nNhóm chưa vào: BOT xin vào rồi đăng luôn, nhóm đã vào đăng trước\nTạo và lưu nhiều phong cách viết riêng\nĐăng hàng loạt ổn định hơn, không sót nhóm"
+ "ghi_chu": "Đăng xong biết ngay kết quả: BOT nhận ra bài vừa lên trên trang Facebook, chưa rõ thì tự kiểm liền, không còn báo Cần kiểm tra oan\nBáo cáo có mục Nhóm đã tham gia: số nhóm từng nick, chờ duyệt, mới vào, chất lượng, thành viên, bài đã đăng\nLấy nhóm đọc hết danh sách, nick nhiều nhóm không còn bị đếm thiếu\nLưu ý trước khi đăng có ô Đừng nhắc lại, tích sẵn\nTiến độ đăng: thêm nút Mở nơi đăng, BOT kiểm tra lại"
 }
