@@ -1,8 +1,8 @@
 {
- "phien_ban": "1.9.7",
- "tep": "ban_1.9.7.xz",
- "sha256": "db20291581a935cc5321061f60d4c830736607effb31b6f5e6e51b02e6489c47",
- "kich_thuoc": 582752,
+ "phien_ban": "1.9.8",
+ "tep": "ban_1.9.8.xz",
+ "sha256": "48e549e4ceb9d535fdfc2fa013ea3e686f4eba5ac2d999833608cc4a92cb6da1",
+ "kich_thuoc": 585340,
  "nen": "864d9e222b16314b",
- "ghi_chu": "Hẹn giờ đăng: ở Soạn bài bấm Hẹn giờ, chọn ngày giờ, tới lúc đó BOT tự đăng. Đổi giờ, huỷ hoặc đăng ngay ở Tiến độ đăng\nĐẩy bài: BOT tự bình luận vào chính bài của bạn trong nhóm, có giới hạn số lần\nĐăng bằng Trang: chọn đăng bằng nick hoặc bằng Trang (Fanpage) nick quản lý\nRời nhóm kém: Báo cáo, Nhóm đã tham gia, bấm Rời nhóm, xem lý do rồi tích nhóm muốn rời"
+ "ghi_chu": "Đang hiện gì đăng đúng cái đó: sửa chữ, bỏ tích Tường, đổi ảnh, đổi video đều tự lưu, không cần bấm Lưu\nNút chỉ hiện khi dùng được; Tiến độ đăng và Đăng hàng loạt gọn hơn nhiều\nTạo bài mới có 3 cách: Chọn căn trong kho, Dán tin căn, Viết tự do\nXoay vòng tự hiện nhóm khi đã tích căn và nick. Phím F5 tải lại trang, Ctrl+N tạo bài\nSửa lỗi: thỉnh thoảng bỏ tích Tường cá nhân rồi mà bài vẫn lên Tường"
 }
