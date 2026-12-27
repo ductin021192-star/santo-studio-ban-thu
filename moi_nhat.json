@@ -1,8 +1,8 @@
 {
- "phien_ban": "1.9.6",
- "tep": "ban_1.9.6.xz",
- "sha256": "d78db2f0c3bd765aba7d1c66e11707fe14736620a6df45bb31d58e9437a5d97c",
- "kich_thuoc": 568880,
+ "phien_ban": "1.9.7",
+ "tep": "ban_1.9.7.xz",
+ "sha256": "db20291581a935cc5321061f60d4c830736607effb31b6f5e6e51b02e6489c47",
+ "kich_thuoc": 582752,
  "nen": "864d9e222b16314b",
- "ghi_chu": "Rà lại toàn bộ giao diện: ô tích không còn bị cắt, ô ngày và bảng rõ hơn, trang BOT và cài đặt cuộn được ở màn hình nhỏ\nBài cần kiểm tra: hiện tên bài, tên nick, tên nhóm và nút Mở nhóm để xem ngay\nThông báo viết bằng lời dễ hiểu, bỏ các dòng kỹ thuật"
+ "ghi_chu": "Hẹn giờ đăng: ở Soạn bài bấm Hẹn giờ, chọn ngày giờ, tới lúc đó BOT tự đăng. Đổi giờ, huỷ hoặc đăng ngay ở Tiến độ đăng\nĐẩy bài: BOT tự bình luận vào chính bài của bạn trong nhóm, có giới hạn số lần\nĐăng bằng Trang: chọn đăng bằng nick hoặc bằng Trang (Fanpage) nick quản lý\nRời nhóm kém: Báo cáo, Nhóm đã tham gia, bấm Rời nhóm, xem lý do rồi tích nhóm muốn rời"
 }
