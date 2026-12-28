@@ -1,8 +1,8 @@
 {
- "phien_ban": "1.9.8",
- "tep": "ban_1.9.8.xz",
- "sha256": "48e549e4ceb9d535fdfc2fa013ea3e686f4eba5ac2d999833608cc4a92cb6da1",
- "kich_thuoc": 585340,
+ "phien_ban": "1.9.9",
+ "tep": "ban_1.9.9.xz",
+ "sha256": "212d066bb5ade28b47fcd3e818c2e229b8139c142582cd5af11e2c8764e37221",
+ "kich_thuoc": 585520,
  "nen": "864d9e222b16314b",
- "ghi_chu": "Đang hiện gì đăng đúng cái đó: sửa chữ, bỏ tích Tường, đổi ảnh, đổi video đều tự lưu, không cần bấm Lưu\nNút chỉ hiện khi dùng được; Tiến độ đăng và Đăng hàng loạt gọn hơn nhiều\nTạo bài mới có 3 cách: Chọn căn trong kho, Dán tin căn, Viết tự do\nXoay vòng tự hiện nhóm khi đã tích căn và nick. Phím F5 tải lại trang, Ctrl+N tạo bài\nSửa lỗi: thỉnh thoảng bỏ tích Tường cá nhân rồi mà bài vẫn lên Tường"
+ "ghi_chu": "Hệ thống gọn hơn: Nhật ký lệnh và Sự cố gộp vào một thẻ Kỹ thuật\nĐang hiện gì đăng đúng cái đó: sửa chữ, bỏ tích Tường, đổi ảnh, đổi video đều tự lưu, không cần bấm Lưu\nNút chỉ hiện khi dùng được; Tiến độ đăng và Đăng hàng loạt gọn hơn nhiều\nTạo bài mới có 3 cách: Chọn căn trong kho, Dán tin căn, Viết tự do\nXoay vòng tự hiện nhóm khi đã tích căn và nick. Phím F5 tải lại trang, Ctrl+N tạo bài\nSửa lỗi: thỉnh thoảng bỏ tích Tường cá nhân rồi mà bài vẫn lên Tường"
 }
