@@ -100,7 +100,7 @@ def snap(ws, sil, keep=0.04):
 
 def transcribe(pr):
     src = read(pr.p("temp/sources.json"))["sources"]
-    words, flags, sil = [], [], {}
+    words, flags, sil, noise = [], [], {}, {}
     hot = ", ".join(glossary()) or None
     for s in src:
         if not s.get("has_audio"):
@@ -108,6 +108,10 @@ def transcribe(pr):
         sil[s["id"]] = silences(pr.p(s["file"]))
         ws = [dict(id=f"{s['id']}:{i:04d}", source=s["id"], text=t, start=a, end=b, p=p) for i, (t, a, b, p) in enumerate(snap(asr(pr.p(s["file"]), hot), sil[s["id"]]))]
         words += ws
+        q = [(x["start"] + 0.12, x["end"] - 0.12) for x in sil[s["id"]] if x["duration"] > 0.5]
+        a, b = rms(pr.p(s["file"]), [(w["start"], w["end"]) for w in ws]), rms(pr.p(s["file"]), q)
+        if a is not None and b is not None:  # khoảng lặng càng gần mức lời thì clip càng ồn
+            noise[s["id"]] = dict(speech_db=a, noise_db=b, snr_db=round(a - b, 1))
         n = [norm(w["text"]) for w in ws]
         for i, w in enumerate(ws):
             if n[i] in FILLERS:
@@ -120,7 +124,7 @@ def transcribe(pr):
                 if i + 2 * L <= len(n) and n[i:i + L] == n[i + L:i + 2 * L]:
                     flags.append(dict(type="lap_lien_tiep", ids=[x["id"] for x in ws[i:i + 2 * L]], text=" ".join(x["text"] for x in ws[i:i + 2 * L]), at=w["start"])); break
     write(pr.p("temp/transcript.json"), dict(model=os.environ.get("VAM_WHISPER_MODEL", "large-v3"), words=words))
-    write(pr.p("temp/silence_report.json"), dict(threshold_s=SILENCE, silences=sil, flags=flags))
+    write(pr.p("temp/silence_report.json"), dict(threshold_s=SILENCE, silences=sil, noise=noise, flags=flags))
     pr.finish("transcribe", words=len(words), silences=sum(map(len, sil.values())), flags=len(flags))
     if not words:
         print("LƯU Ý: không nghe thấy lời thoại nào.")
@@ -253,8 +257,8 @@ def picture(s, o, n, fps, focus):
     """Chuỗi filter: HDR→SDR, fps cố định, cắt 9:16, zoom."""
     z, fx, fy = o.get("zoom", 1.0), *focus
     pre = f"fps={fps},setpts=N/{fps}/TB"
-    if s.get("hdr"):
-        pre = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p," + pre
+    if s.get("hdr"):  # 203 nit = trắng SDR (BT.2408); mobius giữ nguyên da và tường, chỉ nén vùng chói
+        pre = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.7:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p," + pre
     end = "setsar=1,format=yuv420p"
     if o.get("fit") == "blur":
         return (f"{pre},split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=28,eq=brightness=-0.08[bg];"
@@ -300,7 +304,7 @@ def cut(pr):
             if w and "fit" not in o:
                 o["fit"] = "blur"; notes.append(f"{g['id']}: {w}, tự chuyển sang fit=blur để không cắt mất mặt")
             focus[g["id"], j] = (fx, fy)
-            if o.get("fit") != "blur" and min(s["width"], s["height"] * 9 / 16) / o.get("zoom", 1) < 600:
+            if o.get("fit") != "blur" and min(s["width"], s["height"] * 9 / 16) / o.get("zoom", 1) < 540:
                 notes.append(f"{g['id']}: nguồn {s['id']} phân giải thấp, hình sẽ mềm")
 
     def one(i):
@@ -314,7 +318,7 @@ def cut(pr):
             fc.append(f"[{j}:v]{picture(src[b['source']], b, k1 - k0, fps, focus[g['id'], j])},setpts=PTS+{k0}/{fps}/TB[b{j}]")
             fc.append(f"[{last}][b{j}]overlay=eof_action=pass:enable='between(t,{(k0 - 0.5) / fps:.5f},{(k1 - 0.5) / fps:.5f})'[v{j}]"); last = f"v{j}"
         tr = {"flash": ",fade=t=in:s=0:n=4:color=white", "dip": ",fade=t=in:s=0:n=4"}.get(g.get("transition"), "")
-        fc.append(f"[{last}]tpad=stop=-1:stop_mode=clone,trim=end_frame={n}{tr}[v]")
+        fc.append(f"[{last}]tpad=stop=-1:stop_mode=clone,trim=end_frame={n}{tr},format=yuv420p[v]")
         ns = round(n * 48000 / fps); d = n / fps
         k = len(g.get("broll", [])) + 1
         if s.get("has_audio") and not g.get("mute"):
@@ -352,6 +356,13 @@ def loud(f, pre=""):
 def rms(f, spans):
     if not spans:
         return None
+    j = []
+    for a, b in spans:
+        if j and a - j[-1][1] < 0.3: j[-1][1] = b
+        elif b > a: j.append([a, b])
+    if not j:
+        return None
+    spans = j[:200]
     sel = "+".join(f"between(t,{a:.2f},{b:.2f})" for a, b in spans)
     m = re.search(r"mean_volume: (-?[\d.]+)", run(["ffmpeg", "-hide_banner", "-i", f, "-af", f"aselect='{sel}',volumedetect", "-f", "null", "-"]).stderr)
     return float(m[1]) if m else None
@@ -420,7 +431,7 @@ def audio(pr):
             else: sp.append([w["start"], w["end"]])
         if sp:
             x, y = rms(tmp / "music_before.wav", sp), rms(tmp / "music_ducked.wav", sp)
-            rep["music_in_speech_db"], rep["ducking_db"] = y, round(x - y, 1)
+            rep["music_rms_before_master_db"], rep["ducking_db"] = y, round(x - y, 1)
     # nâng tới -14 LUFS, chặn đỉnh ở 192 kHz, đo lại trên file AAC thật
     out, g = pr.p("temp/step4_audio.mp4"), -14 - loud(raw)["i"]
     silent = not math.isfinite(g) or g > 45

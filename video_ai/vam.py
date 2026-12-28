@@ -107,6 +107,9 @@ def cmd_brief(a):
     for l in lines(PRIVATE / "lessons.jsonl"):
         if l["stage"] in (st, "all"):
             print("BÀI HỌC:", l["text"])
+    if st == "audio":
+        for k, v in ((read(pr.p("temp/silence_report.json")) or {}).get("noise") or {}).items():
+            print(f"ĐỘ ỒN {k}: lời cao hơn nền {v['snr_db']} dB")
     if st == "publish":
         for e in lines(pr.p("logs/events.jsonl")):
             if e["kind"] == "qc_fail":
@@ -196,6 +199,17 @@ def cmd_run(a):
         raise
 
 
+def cmd_frames(a):
+    from lib.media import grab, sheet
+    pr = Project(a.project); f = pr.p(a.file)
+    if not f.is_file():
+        raise VamError(f"Không thấy {a.file}")
+    dst = pr.p("temp/xem.jpg"); dst.unlink(missing_ok=True)
+    if not sheet([(f"{t:.2f}s", grab(f, t)) for t in a.at], dst, min(4, len(a.at)), 400):
+        raise VamError("Không trích được khung nào ở các mốc này.")
+    print("Mở bằng Read:", dst)
+
+
 def cmd_verdict(a):
     from lib import qc
     items = []
@@ -225,6 +239,7 @@ def main():
     q = c("learn", cmd_learn, "lưu bài học dùng cho mọi dự án"); q.add_argument("stage", choices=[*STAGES, "all"]); q.add_argument("text")
     for st in STAGES:
         c(st, cmd_run, f"chạy công đoạn {st}")
+    q = c("frames", cmd_frames, "trích khung hình ra temp/xem.jpg để xem"); q.add_argument("file", help="ví dụ temp/step5_sub.mp4"); q.add_argument("--at", type=float, nargs="+", required=True)
     q = c("verdict", cmd_verdict, "phán quyết của AI Kiểm định"); q.add_argument("result", choices=("pass", "fail")); q.add_argument("--seen"); q.add_argument("--issue", action="append")
     a = p.parse_args()
     try:

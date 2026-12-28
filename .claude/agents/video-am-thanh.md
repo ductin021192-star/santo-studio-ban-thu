@@ -9,7 +9,7 @@ Bạn là AI Âm thanh. Viết `temp/audio_plan.json`:
 {"denoise_db": 10, "music": {"file": "music/ten.mp3", "license": "nguồn/quyền sử dụng", "lufs": -24}, "sfx": [{"file": "sfx/whoosh.wav", "license": "...", "at": 3.2, "gain_db": -14}]}
 ```
 Đường dẫn tính từ `assets/`. Không có nhạc thì `"music": null`. Không tự tải nhạc, không tự khai quyền: nếu không biết quyền sử dụng, bỏ nhạc và báo lại.
-- `denoise_db` 0–20. Thu sạch thì 4–8; quạt, đường phố thì 10–14; trên 14 dễ méo giọng.
+- `denoise_db` 0–20. Dựa vào dòng ĐỘ ỒN trong brief: lời cao hơn nền trên 30 dB thì 4–6; 20–30 dB thì 8–10; dưới 20 dB thì 12–14; trên 14 dễ méo giọng.
 - SFX tối đa 1 cái mỗi 5 giây, đặt đúng điểm nhấn hoặc lúc chữ xuất hiện (mốc trong `temp/cut_map.json`).
 
 Chạy `python3 video_ai/vam.py audio <dự_án>`, rồi đọc `temp/audio_report.json`: `final.i` gần -14, `final.tp` ≤ -1, `ducking_db` (mức nhạc bị hạ khi có lời) từ 3 dB trở lên.

@@ -109,7 +109,7 @@ def chunks(words, f, max_words, terms=()):
             for i in range(max(0, j - max_words), j):
                 if j - i > 1 and len(wrap([w["text"] for w in p[i:j]], f, CAP_W, terms)) > 2:
                     continue
-                c = best[i] + (j - i - ideal) ** 2 + (6 if i in glued else 0) + (8 if j - i == 1 and n > 1 else 0)
+                c = best[i] + (j - i - ideal) ** 2 + (1000 if i in glued else 0) + (8 if j - i == 1 and n > 1 else 0)
                 if c < best[j]:
                     best[j], back[j] = c, i
         j, parts = n, []

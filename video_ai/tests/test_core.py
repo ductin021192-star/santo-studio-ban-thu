@@ -38,7 +38,7 @@ class T(unittest.TestCase):
 
     def plan(self, **k):
         d = dict(segments=[dict(id="A", source="S1", **{"in": 0.4, "out": 1.4}, reason="x"),
-                           dict(id="B", source="S1", **{"in": 1.9, "out": 3.0}, zoom=1.08, reason="x", broll=[dict(source="S2", **{"in": 0.2, "out": 0.5}, at=0.4)]) ],
+                           dict(id="B", source="S1", **{"in": 1.9, "out": 3.0}, zoom=1.08, reason="x", transition="flash", broll=[dict(source="S2", **{"in": 0.2, "out": 0.5}, at=0.4)]) ],
                  titles=[dict(kind="hook", segment="A", duration=0.9, text="Kiểm tra", accent="3 điều")], asr_fixes={"S1:0003": "lý"})
         d.update(k); write(self.pr.p("temp/edl.json"), d); return d
 
@@ -66,11 +66,28 @@ class T(unittest.TestCase):
         blue = [i for i in range(len(raw) // 3) if raw[3 * i + 2] > raw[3 * i]]
         self.assertEqual(len(raw) // 3, 63); self.assertEqual(blue, list(range(42, 51)))
         self.assertEqual(pr.status("cut"), "done")
+        # chuyển cảnh không được đổi định dạng màu giữa chừng
+        fr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "frame=pix_fmt", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout.split()
+        self.assertEqual({x.strip(",") for x in fr}, {"yuv420p"})
         # chỉnh kỹ thuật giữ duyệt; đổi nội dung mất duyệt
         d = self.plan(); d["segments"][1]["zoom"] = 1.05; write(pr.p("temp/edl.json"), d)
         self.assertTrue(pr.approved("script")); self.assertEqual(pr.status("cut"), "stale")
         d["titles"][0]["text"] = "Chữ khác"; write(pr.p("temp/edl.json"), d)
         self.assertFalse(pr.approved("script"))
+
+    def test_hdr_dung_do_sang(self):
+        """Xám 50% và trắng SDR mã hóa HLG chuẩn BT.2100 phải về đúng mức sau khi chuyển SDR."""
+        import numpy as np
+        def hlg(v):
+            e = (203 * v ** 2.4 / 1000) ** (1 / 1.2)
+            return (3 * e) ** .5 if e <= 1 / 12 else .17883277 * np.log(12 * e - .28466892) + .55991073
+        Y = np.repeat(np.array([round(64 + 876 * hlg(v)) for v in (0.5, 0.75, 1.0, 0.2)], "<u2"), 540)[None].repeat(1920, 0)
+        yuv = Path(TMP.name) / "h.yuv"; yuv.write_bytes(Y.tobytes() + np.full((960, 1080 * 2), 512, "<u2").tobytes())
+        vf = "setparams=color_primaries=bt2020:color_trc=arib-std-b67:colorspace=bt2020nc:range=tv," + media.picture(dict(hdr=True), dict(fit="blur"), 1, 30, (.5, .5)).split(",fps=")[0]
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p10le", "-s", "2160x1920", "-i", str(yuv), "-vf", vf, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True)
+        o = np.frombuffer(r.stdout, np.uint8).reshape(1920, 2160)[960, 270::540]
+        for got, want, tol in zip(o, (128, 191, 255, 51), (4, 4, 20, 4)):
+            self.assertAlmostEqual(int(got), want, delta=tol)
 
     def test_snap(self):
         sil = [dict(start=3.6, end=5.2)]
@@ -84,6 +101,10 @@ class T(unittest.TestCase):
         c = [" ".join(w["text"] for w in x) for x in graphics.chunks(ws, f, 6, [["hàng", "tháng"], ["chi", "phí"], ["nhận", "nhà"]])]
         self.assertEqual(" ".join(c), " ".join(t))
         self.assertTrue(all(any(k in x for x in c) for k in ("chi phí", "hàng tháng", "nhận nhà")), c)
+        for mw in (4, 5, 6):  # giảm số từ mỗi dòng cũng không được xé thuật ngữ
+            x = "Nếu chưa hiểu rõ hợp đồng thì đừng vội ký pháp lý".split()
+            c = [" ".join(w["text"] for w in y) for y in graphics.chunks([dict(id=str(i), seg="A", text=t, start=i * .2, end=i * .2 + .2) for i, t in enumerate(x)], f, mw, [["hợp", "đồng"], ["pháp", "lý"]])]
+            self.assertTrue(all(any(k in y for y in c) for k in ("hợp đồng", "pháp lý")), c)
         self.assertFalse(any(l.endswith("bình") for l in graphics.wrap("Để lại bình luận nhé".split(), graphics.font(st, 92), 700, [["bình", "luận"]])))
         self.assertNotIn("lý?", graphics.wrap("Quên mất pháp lý?".split(), graphics.font(st, 92), 880))
 
