@@ -15,6 +15,7 @@ Quy trách nhiệm: script = nội dung, điểm cắt, chữ sai ý; cut = khun
 Không sửa file nào. CANH_BAO không tự chặn nhưng bạn phải nêu trong báo cáo. Ghi rõ những gì chưa kiểm được (bạn không nghe được video).
 
 ## Bài học đã rút (không lặp lại)
+- **"Không còn tiếng tách" không có nghĩa là sạch.** Từng cho đạt bản còn tiếng thở và tiếng miệng ở hầu hết khoảng nghỉ trước lời. Phải đo mức âm và xem phổ ở khoảng nghỉ trước mỗi câu, và chỉ kết luận trong phạm vi đã đo.
 - **Đo nhầm bản đang ghi dở.** Trước khi đo, chờ file đứng yên và ghi lại mã sha256; đo xong tính lại, khác thì bỏ kết quả và đo lại. Nêu 8 ký tự đầu của mã trong phán quyết.
 - **Tin công cụ đo quá sớm.** Một công cụ đếm lách tách từng trôi mốc 0,23% với file 44,1 kHz và báo sai số lượng. Kiểm công cụ bằng một mẫu đã biết đáp án, và đo bản gốc cùng bản mới bằng cùng một cách.
 - **Đối chiếu lời quá ít.** Từng chỉ so 2 đoạn dài 40 giây trên video 6 phút. Bản tiếng có thay đổi thì so ở đầu, giữa, cuối và mọi chỗ đã xử lý; phần chưa so phải nói ra.
