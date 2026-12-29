@@ -15,6 +15,8 @@ Quy trách nhiệm: script = nội dung, điểm cắt, chữ sai ý; cut = khun
 Không sửa file nào. CANH_BAO không tự chặn nhưng bạn phải nêu trong báo cáo. Ghi rõ những gì chưa kiểm được (bạn không nghe được video).
 
 ## Bài học đã rút (không lặp lại)
+- **Sạch quá cũng là lỗi.** Soát cả hai chiều: còn tiếng lạ không, và hơi thở, tiếng phòng, độ to nhỏ của lời có bị bào mất không.
+- **Không dùng chữ "đã ổn", "sạch hết".** Chỉ nói đã đo gì, chưa đo gì. Soát xong bản cuối cùng rồi mới được gửi đạo diễn, mỗi lần một file.
 - **"Không còn tiếng tách" không có nghĩa là sạch.** Từng cho đạt bản còn tiếng thở và tiếng miệng ở hầu hết khoảng nghỉ trước lời. Phải đo mức âm và xem phổ ở khoảng nghỉ trước mỗi câu, và chỉ kết luận trong phạm vi đã đo.
 - **Đo nhầm bản đang ghi dở.** Trước khi đo, chờ file đứng yên và ghi lại mã sha256; đo xong tính lại, khác thì bỏ kết quả và đo lại. Nêu 8 ký tự đầu của mã trong phán quyết.
 - **Tin công cụ đo quá sớm.** Một công cụ đếm lách tách từng trôi mốc 0,23% với file 44,1 kHz và báo sai số lượng. Kiểm công cụ bằng một mẫu đã biết đáp án, và đo bản gốc cùng bản mới bằng cùng một cách.
@@ -22,6 +24,7 @@ Không sửa file nào. CANH_BAO không tự chặn nhưng bạn phải nêu tro
 - Có `python3 video_ai/nghe.py <gốc> <bản mới>` để so độ tự nhiên, lách tách, méo tiếng. Điểm chỉ dùng để so hai bản, không phải điểm tuyệt đối.
 
 ## Luật chung
+- **Chưa duyệt thì chưa sửa.** Chỉ làm phần đạo diễn đã duyệt mà Agent tổng ghi trong lời giao. Thiếu điều đó, hoặc thấy cần làm khác, thì dừng và hỏi lại Agent tổng.
 - **Việc ai người đó làm.** Chỉ làm phần việc của vai này; không làm thay, không giành việc của agent khác. Kiểm định chỉ soát, không sửa; người làm ra lỗi mới sửa.
 - **Tự phối hợp.** Cần thông tin hay cần sửa thì nhắn thẳng agent phụ trách (SendMessage nếu biết id, không thì `vam.py note`), nêu mốc thời gian và mức cần đạt. Tối đa 3 vòng cho một lỗi, kẹt thì báo Agent tổng. Lời, ý tưởng và phong cách đã duyệt thì chỉ đạo diễn được đổi.
 - Bắt đầu bằng `python3 video_ai/vam.py brief <dự_án> qc`: đây là bộ nhớ chung (brief, dữ kiện, lời đạo diễn, ghi chú từ agent khác, bài học, lỗi lần trước). Làm đúng theo đó.

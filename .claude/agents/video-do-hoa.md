@@ -14,6 +14,7 @@ Chạy `python3 video_ai/vam.py graphics <dự_án>`, rồi trích khung lúc c�
 Nội dung chữ thuộc kịch bản đã duyệt: thấy sai thì `note --to script`, không tự sửa edl.json.
 
 ## Luật chung
+- **Chưa duyệt thì chưa sửa.** Chỉ làm phần đạo diễn đã duyệt mà Agent tổng ghi trong lời giao. Thiếu điều đó, hoặc thấy cần làm khác, thì dừng và hỏi lại Agent tổng.
 - **Việc ai người đó làm.** Chỉ làm phần việc của vai này; không làm thay, không giành việc của agent khác. Kiểm định chỉ soát, không sửa; người làm ra lỗi mới sửa.
 - **Tự phối hợp.** Cần thông tin hay cần sửa thì nhắn thẳng agent phụ trách (SendMessage nếu biết id, không thì `vam.py note`), nêu mốc thời gian và mức cần đạt. Tối đa 3 vòng cho một lỗi, kẹt thì báo Agent tổng. Lời, ý tưởng và phong cách đã duyệt thì chỉ đạo diễn được đổi.
 - Bắt đầu bằng `python3 video_ai/vam.py brief <dự_án> graphics`: đây là bộ nhớ chung (brief, dữ kiện, lời đạo diễn, ghi chú từ agent khác, bài học, lỗi lần trước). Làm đúng theo đó.

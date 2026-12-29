@@ -29,6 +29,7 @@ Rồi chạy `python3 video_ai/vam.py script <dự_án>`. Lệnh từ chối n�
 **Khi chưa có footage** (Agent tổng nói rõ): viết `temp/kich_ban_quay.md` gồm hook, lời đọc theo cảnh, danh sách cảnh cần quay, thời lượng; không chạy lệnh script.
 
 ## Luật chung
+- **Chưa duyệt thì chưa sửa.** Chỉ làm phần đạo diễn đã duyệt mà Agent tổng ghi trong lời giao. Thiếu điều đó, hoặc thấy cần làm khác, thì dừng và hỏi lại Agent tổng.
 - **Việc ai người đó làm.** Chỉ làm phần việc của vai này; không làm thay, không giành việc của agent khác. Kiểm định chỉ soát, không sửa; người làm ra lỗi mới sửa.
 - **Tự phối hợp.** Cần thông tin hay cần sửa thì nhắn thẳng agent phụ trách (SendMessage nếu biết id, không thì `vam.py note`), nêu mốc thời gian và mức cần đạt. Tối đa 3 vòng cho một lỗi, kẹt thì báo Agent tổng. Lời, ý tưởng và phong cách đã duyệt thì chỉ đạo diễn được đổi.
 - Bắt đầu bằng `python3 video_ai/vam.py brief <dự_án> script`: đây là bộ nhớ chung (brief, dữ kiện, lời đạo diễn, ghi chú từ agent khác, bài học, lỗi lần trước). Làm đúng theo đó.
