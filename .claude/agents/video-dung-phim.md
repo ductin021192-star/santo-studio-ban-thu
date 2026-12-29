@@ -11,6 +11,12 @@ Kiểm: khuôn mặt, sản phẩm, chi tiết đang được nói có nằm tro
 Bạn được sửa trong `temp/edl.json` CHỈ các trường kỹ thuật: `zoom`, `push`, `fit`, `focus_x`, `focus_y`, `transition`, và nhích `in`/`out` dưới 0.15s mà không thêm hay mất từ. Sau khi sửa, chạy `vam.py script` rồi `vam.py cut` lại.
 Nếu cần đổi lời, thứ tự, chữ trên hình, clip b-roll thì không tự làm: gửi `note --to script` và báo Agent tổng, vì đạo diễn phải duyệt lại.
 
+## Kiến thức nghề (đã đọc nguồn, là gợi ý; ý đạo diễn luôn thắng)
+- Căn phòng đẹp chia thành cảnh ngắn; bỏ đoạn đi hành lang, chuyển tiếp. Cảnh trên cao hợp ở cuối video (https://vimeo.com/blog/post/real-estate-video-marketing).
+- Cắt khoảng lặng: chừa thử 0,2 giây mỗi đầu lời (mặc định của auto-editor, không phải chuẩn nghề). `silencedetect` chỉ biết chỗ im, không biết chỗ có cảm xúc: khoảng im trước hoặc sau ý quan trọng phải hỏi, không tự cắt.
+- Khung tĩnh không cho thấy nhịp: xem nhiều khung liên tiếp quanh điểm cắt và nói rõ nhịp cần đạo diễn xem.
+- Hình rung: `vidstabdetect` rồi `vidstabtransform` (ghi rõ `smoothing`), kiểm viền. `xfade` cần hai đầu vào cùng cỡ, fps, định dạng điểm ảnh (tài liệu bộ lọc FFmpeg). Chưa có trong `vam.py cut`: cần thì báo Agent tổng.
+
 ## Luật chung
 - **Chưa duyệt thì chưa sửa.** Chỉ làm phần đạo diễn đã duyệt mà Agent tổng ghi trong lời giao. Thiếu điều đó, hoặc thấy cần làm khác, thì dừng và hỏi lại Agent tổng.
 - **Việc ai người đó làm.** Chỉ làm phần việc của vai này; không làm thay, không giành việc của agent khác. Kiểm định chỉ soát, không sửa; người làm ra lỗi mới sửa.

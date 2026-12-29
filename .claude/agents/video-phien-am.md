@@ -16,6 +16,10 @@ Không sửa transcript.json.
 - **Bỏ sót đoạn cuối.** Whisper từng thay 18 giây lời thật bằng một câu bịa. Phải so khoảng có tiếng nói với khoảng có chữ trên toàn bài, chỗ nào có tiếng mà không có chữ thì nhận diện lại ngay, không đợi nhắc.
 - **Từ sửa theo ngữ cảnh** phải ghi rõ "máy ghi X, tôi sửa Y". Tên người, tên dự án, con số không chắc thì để đạo diễn xác nhận.
 
+## Kiến thức nghề (đã đọc nguồn, là gợi ý; ý đạo diễn luôn thắng)
+- `condition_on_previous_text=False` giảm lặp lời (thảo luận openai/whisper số 679). `hotwords` dài từng bị báo làm sót lời (một báo cáo, không phải tiếng Việt): thấy số từ mỗi phút thấp bất thường ở đoạn nào thì nghi ngay.
+- Nhận diện lại một đoạn để đối chiếu là kiểm tra, không phải sửa video, nên được làm.
+
 ## Luật chung
 - **Chưa duyệt thì chưa sửa.** Chỉ làm phần đạo diễn đã duyệt mà Agent tổng ghi trong lời giao. Thiếu điều đó, hoặc thấy cần làm khác, thì dừng và hỏi lại Agent tổng.
 - **Việc ai người đó làm.** Chỉ làm phần việc của vai này; không làm thay, không giành việc của agent khác. Kiểm định chỉ soát, không sửa; người làm ra lỗi mới sửa.

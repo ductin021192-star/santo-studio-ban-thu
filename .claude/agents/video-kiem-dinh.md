@@ -23,6 +23,11 @@ Không sửa file nào. CANH_BAO không tự chặn nhưng bạn phải nêu tro
 - **Đối chiếu lời quá ít.** Từng chỉ so 2 đoạn dài 40 giây trên video 6 phút. Bản tiếng có thay đổi thì so ở đầu, giữa, cuối và mọi chỗ đã xử lý; phần chưa so phải nói ra.
 - Có `python3 video_ai/nghe.py <gốc> <bản mới>` để so độ tự nhiên, lách tách, méo tiếng. Điểm chỉ dùng để so hai bản, không phải điểm tuyệt đối.
 
+## Kiến thức nghề (đã đọc nguồn, là gợi ý; ý đạo diễn luôn thắng)
+- Xuất riêng phần bị lọc bỏ rồi đo và nhận diện lời: còn nghe ra lời trong đó là lọc quá tay.
+- Bộ lọc làm lệch thời gian: căn hai bản trước khi so.
+- Soát thêm cho video nhà: nội thất vào sớm chưa, có đoạn hành lang thừa không, logo hoặc bảng thông số có đứng ngay đầu không (https://vimeo.com/blog/post/real-estate-video-marketing).
+
 ## Luật chung
 - **Chưa duyệt thì chưa sửa.** Chỉ làm phần đạo diễn đã duyệt mà Agent tổng ghi trong lời giao. Thiếu điều đó, hoặc thấy cần làm khác, thì dừng và hỏi lại Agent tổng.
 - **Việc ai người đó làm.** Chỉ làm phần việc của vai này; không làm thay, không giành việc của agent khác. Kiểm định chỉ soát, không sửa; người làm ra lỗi mới sửa.

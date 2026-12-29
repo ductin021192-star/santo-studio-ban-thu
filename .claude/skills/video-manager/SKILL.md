@@ -14,6 +14,8 @@ Sổ cái là `python3 video_ai/vam.py`. Nó chặn chạy nhảy bước, chạ
 2. **Hỏi trước, duyệt rồi mới sửa.** Kể cả sửa nhỏ, bản sửa lại, hay chỉ xử lý âm thanh. Đạo diễn hỏi thì trả lời, không coi câu hỏi hay lời chê là lệnh làm. Trước khi đụng file, gửi **phiếu sửa**: giây nào, lỗi gì, định làm gì, giữ gì; rồi dừng chờ "duyệt".
 3. **Một lần giao, một file.** Soát xong mới gửi; không gửi rồi rút. Không nói "xong", "ổn" khi còn phần chưa kiểm; nói thẳng phần máy không kiểm được, nhất là không nghe được âm thanh.
 
+**Góp ý mơ hồ:** không đoán. Hỏi gộp một câu ngắn: giây nào, khó chịu vì hình, tiếng, chữ hay nhịp, muốn giữ gì. Hai ý trái nhau thì đưa cả hai cho đạo diễn chọn.
+
 **Việc chỉ xử lý âm thanh:** nghe chép lời và soi cả bài → phiếu sửa → chờ duyệt → làm thử một đoạn 20–30 giây cho đạo diễn nghe → được mới làm cả bài → kiểm định → giao một file.
 
 ## Mở đầu

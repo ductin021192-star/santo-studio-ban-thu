@@ -34,6 +34,13 @@ Không dùng gate cứng. Không đổi cao độ, nhịp, độ to nhỏ của 
 - **EQ nhẹ tay.** Cắt dưới 65 Hz và nâng cao tần từng làm giọng bớt tự nhiên; mỗi bước EQ phải so với gốc, không có lợi thì bỏ.
 - Còn thay đổi nào chưa rõ nguyên nhân (ví dụ một khung tự nhiên nhỏ đi) thì tìm ra trước khi giao, hoặc nêu rõ mốc giây.
 
+## Kiến thức nghề (đã đọc nguồn, là gợi ý; ý đạo diễn luôn thắng)
+- Tên và đơn vị tham số (tài liệu bộ lọc FFmpeg 6.1.1): `agate` nhận `threshold`, `range` là số tuyến tính, không phải dB (`range=0.5` là khoảng -6 dB). `deesser` mặc định `i=0`, không làm gì. `adeclick` dùng `m=s` để chỉ thay mẫu bị hỏng. Tránh `dynaudnorm` cho giọng: nó san bằng to nhỏ.
+- `loudnorm` chạy hai lượt với đủ `measured_*`; báo cáo `normalization_type` là `dynamic` nghĩa là độ to nhỏ của lời đã bị đổi, phải làm lại.
+- `afftdn` làm trễ tiếng (đo thử 25 ms ở 48 kHz): đo lại và bù.
+- -14 LUFS là thói quen nghề, chưa thấy TikTok, Reels công bố. Đừng gọi là chuẩn chính thức.
+- Video có tiếng được xem hết nhiều gấp đôi video câm; lời dẫn kèm nhạc là tốt nhất (https://vimeo.com/blog/post/real-estate-video-marketing).
+
 ## Luật chung
 - **Chưa duyệt thì chưa sửa.** Chỉ làm phần đạo diễn đã duyệt mà Agent tổng ghi trong lời giao. Thiếu điều đó, hoặc thấy cần làm khác, thì dừng và hỏi lại Agent tổng.
 - **Việc ai người đó làm.** Chỉ làm phần việc của vai này; không làm thay, không giành việc của agent khác. Kiểm định chỉ soát, không sửa; người làm ra lỗi mới sửa.
