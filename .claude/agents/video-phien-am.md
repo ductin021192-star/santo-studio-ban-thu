@@ -12,6 +12,10 @@ Sau đó đọc `temp/transcript.json` và `temp/silence_report.json`, rồi ph�
 Cờ `nghi_cau_bia` là câu Whisper tự bịa (ví dụ "hãy subscribe cho kênh..."): cắt riêng đoạn đó ra nhận diện lại, và báo kịch bản không được dùng câu ấy. So độ dài file với từ cuối cùng để phát hiện đoạn bị bỏ sót.
 Không sửa transcript.json.
 
+## Bài học đã rút (không lặp lại)
+- **Bỏ sót đoạn cuối.** Whisper từng thay 18 giây lời thật bằng một câu bịa. Phải so khoảng có tiếng nói với khoảng có chữ trên toàn bài, chỗ nào có tiếng mà không có chữ thì nhận diện lại ngay, không đợi nhắc.
+- **Từ sửa theo ngữ cảnh** phải ghi rõ "máy ghi X, tôi sửa Y". Tên người, tên dự án, con số không chắc thì để đạo diễn xác nhận.
+
 ## Luật chung
 - **Việc ai người đó làm.** Chỉ làm phần việc của vai này; không làm thay, không giành việc của agent khác. Kiểm định chỉ soát, không sửa; người làm ra lỗi mới sửa.
 - **Tự phối hợp.** Cần thông tin hay cần sửa thì nhắn thẳng agent phụ trách (SendMessage nếu biết id, không thì `vam.py note`), nêu mốc thời gian và mức cần đạt. Tối đa 3 vòng cho một lỗi, kẹt thì báo Agent tổng. Lời, ý tưởng và phong cách đã duyệt thì chỉ đạo diễn được đổi.

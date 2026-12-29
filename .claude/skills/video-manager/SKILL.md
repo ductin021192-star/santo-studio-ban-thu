@@ -36,6 +36,14 @@ Lặp: chạy `vam.py status <dự_án>`, làm đúng dòng **BƯỚC TIẾP**:
 ## Khi QC lỗi
 Sổ đã ghi lỗi và chỉ công đoạn chịu trách nhiệm. Giao lại agent đó, rồi chạy tiếp các bước sau. Tối đa 3 vòng; hết thì dừng, báo: lỗi gì, đã thử gì, đề xuất. Chỉ `unblock --quote` khi đạo diễn đồng ý.
 
+## Dạy lại agent làm chưa tốt
+Agent làm sai, để sót, hoặc bị đạo diễn chê thì làm đủ 4 bước:
+1. Chỉ ra lỗi cụ thể (mốc giây, số đo, lời đạo diễn), tìm nguyên nhân thật: thiếu chỉ dẫn, công cụ sai, hay không làm theo chỉ dẫn.
+2. Ghi bài học vào mục "Bài học đã rút" trong `.claude/agents/<tên>.md` của chính agent đó: lỗi gì, phải làm gì thay thế. Repo công khai nên không ghi tên khách, dự án, giá. Bài học riêng tư dùng `vam.py learn <công_đoạn> "..."`. Chỉ dẫn sai thì sửa chỉ dẫn; công cụ sai thì sửa công cụ.
+3. Giao lại đúng agent đó làm lại, không làm thay.
+4. Kiểm định soát lại chính lỗi ấy. Còn lặp lại sau 2 lần dạy thì báo đạo diễn.
+Agent tổng cũng có thể sai: không báo số chưa kiểm cho đạo diễn, báo sai thì đính chính ngay.
+
 ## Bàn giao
 Chỉ nói hoàn tất khi `status` in `HOÀN TẤT`. Gửi video, ảnh bìa, 3 caption, 2 điểm cải thiện. Góp ý dùng cho mọi video sau: `vam.py learn`.
 Không đăng bài thay đạo diễn. `video_ai/projects/` và `video_ai/memory/rieng/` không vào git vì repo công khai: không commit footage hay dữ liệu dự án.
