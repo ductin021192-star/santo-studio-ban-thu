@@ -89,6 +89,11 @@ class T(unittest.TestCase):
         for got, want, tol in zip(o, (128, 191, 255, 51), (4, 4, 20, 4)):
             self.assertAlmostEqual(int(got), want, delta=tol)
 
+    def test_cau_bia(self):
+        ws = [dict(id=str(i), text=t, start=i, end=i + 1) for i, t in enumerate("Hãy subscribe cho kênh Ghiền Mì Gõ nhé".split())]
+        self.assertEqual(len(media.ghosts(ws)), 2)
+        self.assertEqual(media.ghosts(ws[:1] + ws[7:]), [])
+
     def test_snap(self):
         sil = [dict(start=3.6, end=5.2)]
         r = media.snap([("hộ", 3.3, 3.5, 1), ("Nhiều", 4.9, 5.4, 1)], sil)

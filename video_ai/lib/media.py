@@ -8,6 +8,8 @@ VID = {".mp4", ".mov", ".mkv", ".m4v", ".avi", ".webm", ".mts"}
 IMG = {".jpg", ".jpeg", ".png", ".webp"}
 FILLERS = {"ờ", "ừ", "ừm", "ờm", "ơ", "à", "ậm", "ừa", "um", "uh"}
 SILENCE = 0.4
+# câu Whisper hay bịa ở đoạn khó nghe (học từ phụ đề YouTube), không phải lời người nói
+GHOST = ("subscribe cho kênh", "ghiền mì gõ", "không bỏ lỡ những video hấp dẫn", "cảm ơn các bạn đã theo dõi và hẹn gặp lại", "la la school")
 
 
 def probe(f):
@@ -98,6 +100,14 @@ def snap(ws, sil, keep=0.04):
     return out
 
 
+def ghosts(ws):
+    n, out = [norm(w["text"]) for w in ws], []
+    for g in GHOST:
+        k = [norm(x) for x in g.split()]
+        out += [dict(type="nghi_cau_bia", ids=[w["id"] for w in ws[i:i + len(k)]], text=g, at=ws[i]["start"]) for i in range(len(n)) if n[i:i + len(k)] == k]
+    return out
+
+
 def transcribe(pr):
     src = read(pr.p("temp/sources.json"))["sources"]
     words, flags, sil, noise = [], [], {}, {}
@@ -113,6 +123,7 @@ def transcribe(pr):
         if a is not None and b is not None:  # khoảng lặng càng gần mức lời thì clip càng ồn
             noise[s["id"]] = dict(speech_db=a, noise_db=b, snr_db=round(a - b, 1))
         n = [norm(w["text"]) for w in ws]
+        flags += ghosts(ws)
         for i, w in enumerate(ws):
             if n[i] in FILLERS:
                 flags.append(dict(type="tu_dem", id=w["id"], text=w["text"], at=w["start"]))
@@ -126,6 +137,8 @@ def transcribe(pr):
     write(pr.p("temp/transcript.json"), dict(model=os.environ.get("VAM_WHISPER_MODEL", "large-v3"), words=words))
     write(pr.p("temp/silence_report.json"), dict(threshold_s=SILENCE, silences=sil, noise=noise, flags=flags))
     pr.finish("transcribe", words=len(words), silences=sum(map(len, sil.values())), flags=len(flags))
+    for g in [f for f in flags if f["type"] == "nghi_cau_bia"]:
+        print(f"CẢNH BÁO: máy có thể bịa lời quanh giây {g['at']:.0f} (\"{g['text']}\"); phải nhận diện lại riêng đoạn đó.")
     if not words:
         print("LƯU Ý: không nghe thấy lời thoại nào.")
 
