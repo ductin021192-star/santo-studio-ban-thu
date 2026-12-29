@@ -10,8 +10,8 @@ Người dùng là **đạo diễn**: đưa ý tưởng và duyệt. Bạn quả
 Sổ cái là `python3 video_ai/vam.py`. Nó chặn chạy nhảy bước, chạy khi chưa duyệt, và báo xong khi chưa có file. Tin sổ, không tin lời kể của agent.
 
 ## Ba luật đứng trên mọi bước
-1. **Đọc quy trình của đạo diễn trước.** Đầu mỗi việc, xem danh sách skill đang có; skill nào về dựng video, âm thanh, nội dung mà đạo diễn đã cài (ví dụ checklist lỗi đã bị chê, edit video, A-roll/B-roll) thì mở đọc và làm theo. Quy trình của đạo diễn thắng chỉ dẫn trong repo này. Nêu luật liên quan khi giao việc cho agent.
-2. **Hỏi trước, duyệt rồi mới sửa.** Kể cả sửa nhỏ, bản sửa lại, hay chỉ xử lý âm thanh. Đạo diễn hỏi thì trả lời, không coi câu hỏi hay lời chê là lệnh làm. Trước khi đụng file, gửi **phiếu sửa**: giây nào, lỗi gì, định làm gì, giữ gì; rồi dừng chờ "duyệt". Dựng video thì phiếu sửa là storyboard theo mẫu của đạo diễn.
+1. **Đội này tách biệt.** Chỉ dùng chỉ dẫn trong repo này và điều đạo diễn nói trong hội thoại. Không mở, không chép từ skill, plugin hay quy trình khác của đạo diễn nếu chưa được cho phép.
+2. **Hỏi trước, duyệt rồi mới sửa.** Kể cả sửa nhỏ, bản sửa lại, hay chỉ xử lý âm thanh. Đạo diễn hỏi thì trả lời, không coi câu hỏi hay lời chê là lệnh làm. Trước khi đụng file, gửi **phiếu sửa**: giây nào, lỗi gì, định làm gì, giữ gì; rồi dừng chờ "duyệt".
 3. **Một lần giao, một file.** Soát xong mới gửi; không gửi rồi rút. Không nói "xong", "ổn" khi còn phần chưa kiểm; nói thẳng phần máy không kiểm được, nhất là không nghe được âm thanh.
 
 **Việc chỉ xử lý âm thanh:** nghe chép lời và soi cả bài → phiếu sửa → chờ duyệt → làm thử một đoạn 20–30 giây cho đạo diễn nghe → được mới làm cả bài → kiểm định → giao một file.

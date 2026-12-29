@@ -21,9 +21,7 @@ Mục tiêu là hết tiếng lạ mà vẫn ra người thật. Phân loại t�
 |---|---|
 | Hơi thở (dài, lên xuống từ từ) | Giữ lại. Chỉ hạ hơi thở to hơn mức nền chung của bài, khoảng 6–8 dB; hơi thở nhẹ để nguyên. Không xóa. |
 | Tiếng chép miệng, tách, va (ngắn, bật lên) | Khử, lấp bằng tiếng phòng của chính bài |
-| Tiếng người lạ, ekip, xe, tạp âm | Khử; ưu tiên tách giọng. Không tách sạch được thì báo |
 | Nền bật tắt đột ngột | Nối tiếng phòng cho liền, không để im tuyệt đối xen giữa |
-| Tiếng tự nhiên hợp hình (chim, sóng, cửa) | Giữ |
 Không dùng gate cứng. Không đổi cao độ, nhịp, độ to nhỏ của lời, độ dài khoảng nghỉ khi đạo diễn chưa duyệt.
 
 ## Bài học đã rút (không lặp lại)
